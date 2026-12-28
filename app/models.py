@@ -194,3 +194,11 @@ class Position(Base):
     lat: Mapped[float] = mapped_column(Float)
     lon: Mapped[float] = mapped_column(Float)
     __table_args__ = (Index("ix_pos", "org_id", "v", "quand"),)
+
+
+class Vu(Base):
+    """Guides déjà vus ou masqués par une personne, sur tous ses appareils."""
+    __tablename__ = "vus"
+    org_id: Mapped[int] = mapped_column(Integer)
+    user_id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    cle: Mapped[str] = mapped_column(String(20), primary_key=True)

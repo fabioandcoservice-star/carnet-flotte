@@ -48,6 +48,10 @@ Le code d'inscription permet de créer une nouvelle entreprise : donnez-le uniqu
 | `ANTHROPIC_MODEL` | modèle utilisé (`claude-sonnet-5-6` par défaut) |
 | `TZ` | fuseau horaire, `Africa/Abidjan` par exemple |
 
+## Première connexion
+
+À sa première entrée, chaque personne voit une visite guidée en six étapes, selon son rôle. Elle ne revient pas ensuite ; on la relance depuis Aide. L'administrateur a aussi une liste « Premiers pas » sur le planning, qui se coche seule et peut être masquée. La page de connexion explique comment entrer la première fois.
+
 ## Mode simple et guides
 
 Le mode simple réduit l'écran aux gestes courants : prendre, rendre, plein, compteur, panne et échéances urgentes. Les clients et les conducteurs commencent dans ce mode. Pour l'équipe, le réglage de départ est dans Réglages, ou à la création de l'entreprise dans la console super admin. Chacun change de mode en bas de page, sur son appareil. Ce n'est pas un droit d'accès : les droits restent ceux du rôle.

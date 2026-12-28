@@ -7,7 +7,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from . import demo, offre
 from .journal import noter
-from .models import Boitier, Code, Doc, Envoi, EtatGps, Evenement, Fichier, Journal, Lien, Offre, Org, Position, Rappel, Super, User, maintenant
+from .models import Boitier, Code, Doc, Envoi, EtatGps, Evenement, Fichier, Journal, Lien, Offre, Org, Position, Rappel, Super, User, Vu, maintenant
 
 QUI = "Super admin"
 
@@ -122,7 +122,7 @@ def brancher(o):
         nom, membres = x.nom, select(User.id).where(User.org_id == id)
         g.s.execute(delete(Lien).where(Lien.user_id.in_(membres)))
         g.s.execute(delete(Super).where(Super.user_id.in_(membres)))
-        for t in (Position, EtatGps, Evenement, Boitier, Code, Fichier, Rappel, Envoi, Journal, Doc, Offre, User):
+        for t in (Vu, Position, EtatGps, Evenement, Boitier, Code, Fichier, Rappel, Envoi, Journal, Doc, Offre, User):
             g.s.execute(delete(t).where(t.org_id == id))
         g.s.execute(delete(Org).where(Org.id == id))
         g.s.commit()

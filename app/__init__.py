@@ -16,7 +16,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 from . import audit, courriels, gps, ia, importer, offre, parc, rappels, rapport, superadmin, whatsapp
 from .journal import NOMS, ecarts, noter, titre
-from .models import Base, Boitier, Code, Doc, EtatGps, Evenement, Essai, Lien, Org, Position, Super, User, maintenant, moteur
+from .models import Base, Boitier, Code, Doc, EtatGps, Evenement, Essai, Lien, Org, Position, Super, User, Vu, maintenant, moteur
 from .schemas import ID, IMMUABLE, LIEES, SCHEMAS, STAFF_ECRIT, STAFF_LIT, Invalide, nettoyer
 
 ROLES = ("admin", "equipe", "client", "conducteur")
@@ -326,8 +326,25 @@ def create_app(url=None, rappels_auto=None):
                 elif c != "settings":
                     l = [d for d in l if d.data.get("v") in vs]
             out[c] = [vue(d) for d in l]
-        return jsonify(moi={"nom": g.u.nom, "role": g.u.role}, ia=ia.actif() and a_module("ia"), mail=courriels.actif(), wa=whatsapp.actif() and a_module("whatsapp"), modules=[m for m in offre.MODULES if a_module(m)], docs=out,
+        moi = {"nom": g.u.nom, "role": g.u.role, "vus": list(g.s.scalars(select(Vu.cle).where(Vu.user_id == g.u.id)))}
+        if g.u.role == "admin":
+            moi["comptes"] = len(g.s.scalars(select(User.id).where(User.org_id == g.u.org_id)).all())
+        return jsonify(moi=moi, ia=ia.actif() and a_module("ia"), mail=courriels.actif(), wa=whatsapp.actif() and a_module("whatsapp"), modules=[m for m in offre.MODULES if a_module(m)], docs=out,
                        gps=gps.publics(g.s, g.u.org_id, vs) if g.u.role != "conducteur" and a_module("gps") else {})
+
+    @app.post("/api/vu")
+    @acces()
+    def vu():
+        k = (request.get_json(silent=True) or {}).get("cle")
+        if k not in ("guide", "pas"):
+            raise Refus("Demande invalide.")
+        if not g.s.get(Vu, (g.u.id, k)):
+            g.s.add(Vu(org_id=g.u.org_id, user_id=g.u.id, cle=k))
+            try:
+                g.s.commit()
+            except IntegrityError:
+                g.s.rollback()
+        return jsonify(ok=True)
 
     def a_module(m):
         return m not in (g.offre.sans or [])
