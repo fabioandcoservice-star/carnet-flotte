@@ -1,0 +1,27 @@
+{% set G = {
+'conducteur': ('Guide du conducteur', 'Quatre gestes à connaître. Chacun prend une minute, sur votre téléphone.', [
+ ('Prendre le véhicule', ['Scannez l\'étiquette QR dans le véhicule, ou touchez « Prendre un véhicule ».', 'Notez le kilométrage du compteur et le niveau de carburant.', 'Prenez une photo des quatre côtés.', 'Cochez les équipements, signez, puis validez.']),
+ ('Faire un plein', ['Touchez « Faire un plein ».', 'Notez le montant, les litres, le compteur et la station.', 'Gardez le ticket : on peut vous le demander.']),
+ ('Signaler un problème', ['Arrêtez-vous d\'abord dans un endroit sûr.', 'Touchez « Signaler un problème » et décrivez ce que vous voyez ou entendez.', 'Choisissez « Immobilisé » si le véhicule ne doit plus rouler.']),
+ ('Rendre le véhicule', ['Touchez « Rendre le véhicule ».', 'Notez le compteur et refaites les quatre photos.', 'Écrivez tout nouveau dégât, même petit.', 'Signez et validez.'])],
+ 'Ne roulez pas si un voyant rouge est allumé, si les freins répondent mal, ou en cas de fumée. Prévenez votre responsable.', 'Pourquoi les photos ? Elles vous protègent : elles montrent les dégâts qui existaient avant vous.'),
+'client': ('Guide du client', 'Suivez vos véhicules et demandez un rendez-vous sans téléphoner.', [
+ ('Se connecter', ['Ouvrez le lien reçu et choisissez votre mot de passe.', 'Ensuite, votre identifiant est votre adresse e-mail.', 'Ajoutez la page à l\'écran d\'accueil de votre téléphone.']),
+ ('Voir ce qu\'il faut faire', ['La page Accueil liste les révisions et les papiers à renouveler.', '« En retard » : à faire tout de suite. « Bientôt » : à prévoir.', 'Touchez « Véhicules » pour ouvrir la fiche de chacun.']),
+ ('Demander un rendez-vous', ['À côté de l\'échéance, touchez « Demander un RDV ».', 'Indiquez vos disponibilités, puis envoyez.', 'Votre gestionnaire vous répond avec une date.']),
+ ('Garder les dates justes', ['Notez le compteur une fois par mois avec « Relever le compteur ».', 'Sans relevé récent, la date de la prochaine vidange est approximative.', 'Un bruit, un voyant ? Touchez « Signaler un problème ».'])],
+ 'Une panne qui touche les freins ou la direction ne peut pas attendre un rendez-vous : ne roulez plus et appelez votre gestionnaire.', 'Vous ne voyez que vos véhicules, et les autres clients ne voient pas les vôtres.'),
+'gestionnaire': ('Guide du gestionnaire', 'Une mise en route, puis une petite habitude chaque semaine.', [
+ ('Démarrer', ['Importez votre fichier Excel, ou ajoutez les véhicules un par un.', 'Complétez l\'assurance, la visite technique et la dernière vidange.', 'En mode complet, dans Parc, imprimez les étiquettes QR.', 'Dans Gestion, puis Accès, invitez les conducteurs.']),
+ ('Chaque semaine', ['Ouvrez l\'Accueil et traitez « À faire maintenant ».', 'Touchez « Fait » après chaque révision, avec le coût et le garage.', 'Vérifiez que les véhicules sortis ont bien été rendus.']),
+ ('Chaque mois', ['Relancez les conducteurs qui n\'enregistrent pas leurs pleins.', 'Complétez les dépenses sans fournisseur ni facture.', 'Regardez les Conseils : ils signalent les anomalies.']),
+ ('Deux fois par an', ['Dans Parc, puis Inventaire, scannez tous les véhicules.', 'Cherchez les manquants avant de clore l\'inventaire.', 'Dans Gestion, puis Audit, lancez un audit et attribuez les actions.'])],
+ 'Tout dépend des saisies. Une seule personne doit être responsable de les vérifier.', 'Trop de choix à l\'écran ? « Passer au mode simple », en bas de page. Rien n\'est supprimé.')}[role] %}
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>{{ G[0] }} · Carnet de flotte</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="{{ url_for('static', filename='theme.js') }}"></script><link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='guide.css') }}"></head><body class="gd">
+<div class="outils non"><a href="/{{ '#aide' if g.u }}">Retour</a><span class="row"><button class="pri" id="imprimer">Imprimer ou PDF</button></span></div>
+<header><div><p>{{ marque or 'Carnet de flotte' }}</p><h1>{{ G[0] }}</h1><p>{{ G[1] }}</p></div><div data-car="{{ {'conducteur': 'Utilitaire|#f2f4f4', 'client': 'Voiture|#b3262e', 'gestionnaire': 'Camion|#e2b21c'}[role] }}" aria-hidden="true"></div></header>
+<main>{% for t, l in G[2] %}<section><h2>{{ t }}</h2><ol>{% for x in l %}<li>{{ x }}</li>{% endfor %}</ol></section>{% endfor %}</main>
+<p class="stop"><b>Important</b>{{ G[3] }}</p><footer><div><p>{{ G[4] }}</p><p class="tel">Votre contact et son numéro :<span></span></p></div>{% if svg %}<div class="qr">{{ svg|safe }}<small>{{ adresse.split('//')[1] }}</small></div>{% endif %}</footer>
+<script src="{{ url_for('static', filename='vitrine.js') }}"></script><script src="{{ url_for('static', filename='imprimer.js') }}"></script></body></html>

@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Carte d'identité {{ v.name }}</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="{{ url_for('static', filename='theme.js') }}"></script><link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='guide.css') }}"></head><body class="gd ci">
+<div class="outils non"><a href="/#v-{{ id }}">Retour</a><span class="row"><button class="pri" id="imprimer">Imprimer ou PDF</button></span></div>
+<article><header><div><p>{{ marque }}</p><h1>{{ v.name }}</h1>{% if v.plate %}<span class="plate">{{ v.plate }}</span>{% endif %}</div>{% if v.photo %}<img src="/api/fichiers/{{ v.photo }}" alt="">{% else %}<div data-car="{{ v.type }}|{{ v.color or '#8fa3a8' }}" aria-hidden="true"></div>{% endif %}</header>
+<dl>{% for n, x in l %}<div><dt>{{ n }}</dt><dd>{{ x or '–' }}</dd></div>{% endfor %}</dl>
+<footer><div>{% if af|length > 1 %}<b>Affectations précédentes</b>{% for a in af[1:5] %}<span>{{ a.lieu }}{% if a.who %}, {{ a.who }}{% endif %}, depuis le {{ fr(a.date) }}</span>{% endfor %}{% endif %}<small class="mut">Carte établie le {{ jourj }}. Elle ne remplace pas la carte grise.</small></div><div class="qr">{{ svg|safe }}<small>Scanner pour la fiche</small></div></footer></article>
+<script src="{{ url_for('static', filename='vitrine.js') }}"></script><script src="{{ url_for('static', filename='imprimer.js') }}"></script></body></html>

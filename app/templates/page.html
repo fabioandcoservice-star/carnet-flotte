@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>{{ titre }} · Carnet de flotte</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a2f38">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="{{ url_for('static', filename='icone-192.png') }}"><link rel="apple-touch-icon" href="{{ url_for('static', filename='icone-192.png') }}">
+<script src="{{ url_for('static', filename='theme.js') }}"></script><link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"></head>
+<body class="porte"><section class="vitrine"><p class="top"><a href="/">Carnet de flotte</a></p><h2>Révisions, papiers et coûts de chaque véhicule, suivis au bon moment.</h2><div id="hcar" aria-hidden="true"></div></section>
+<main><h1>{{ titre }}</h1>
+{% if erreur %}<p class="bad" role="alert">{{ erreur }}</p>{% endif %}
+{% if vue %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}">
+{% if vue == 'inscription' %}<label>Votre entreprise<input id="societe" name="societe" required maxlength="120" autocomplete="organization" value="{{ request.form.get('societe','') }}"></label>
+<label>Votre nom<input id="nom" name="nom" required maxlength="120" autocomplete="name" value="{{ request.form.get('nom','') }}"></label>{% endif %}
+{% if vue == 'acces' %}<p>Votre identifiant : <b>{{ email }}</b></p>{% else %}<label>E-mail<input id="email" name="email" type="email" required maxlength="200" autocomplete="username" value="{{ request.form.get('email','') }}"></label>{% endif %}
+{% if vue != 'oublie' %}<label>{{ 'Mot de passe' if vue == 'connexion' else 'Choisissez un mot de passe (10 caractères au moins)' }}<input id="mdp" name="mdp" type="password" required {% if vue != 'connexion' %}minlength="10"{% endif %} autocomplete="{{ 'current-password' if vue == 'connexion' else 'new-password' }}"></label>{% endif %}
+{% if vue == 'inscription' and code %}<label>Code d'inscription<input id="code" name="code" required autocomplete="off"></label>{% endif %}
+<button class="pri">{{ {'connexion':'Se connecter','inscription':'Créer mon espace','oublie':'Recevoir un lien','acces':'Enregistrer et entrer'}[vue] }}</button></form>
+{% if vue == 'connexion' %}<p><a href="/oublie">Mot de passe oublié</a></p>{% if inscriptible() %}<div class="neuf"><p>Pas encore de compte ?</p><a class="bt" href="/inscription">Créer mon espace</a></div>{% endif %}{% elif vue == 'inscription' %}<p>Déjà un compte ? <a href="/connexion">Se connecter</a></p>{% endif %}
+{% else %}<p>{{ message }}</p><p><a href="/">Revenir à l'accueil</a></p>{% endif %}
+</main><script src="{{ url_for('static', filename='vitrine.js') }}"></script></body></html>

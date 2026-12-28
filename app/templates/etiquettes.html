@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Étiquettes QR</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="{{ url_for('static', filename='theme.js') }}"></script><link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"><style>
+.et{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.et div{border:1px dashed #888;border-radius:8px;padding:12px;text-align:center;background:#fff;color:#111;break-inside:avoid}.et svg{width:170px;height:170px}.et b{display:block;font-size:19px}
+@media print{.non{display:none!important}main{padding:0}}</style></head><body><main class="wrap">
+<div class="row sp non"><h1>Étiquettes QR</h1><div class="row"><a href="/#vehicules">Retour</a><button class="pri" id="imprimer">Imprimer</button></div></div>
+<p class="non">Collez une étiquette dans chaque véhicule. La scanner ouvre sa fiche, après connexion.</p>
+<section class="et">{% for x in l %}<div>{{ x.svg|safe }}<b>{{ x.nom }}</b>{{ x.plaque }}<br><small>{{ marque }}</small></div>{% endfor %}</section>
+</main><script src="{{ url_for('static', filename='imprimer.js') }}"></script></body></html>

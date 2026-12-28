@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Carnet de flotte</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a2f38"><meta name="csrf" content="{{ csrf() }}">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="{{ url_for('static', filename='icone-192.png') }}"><link rel="apple-touch-icon" href="{{ url_for('static', filename='icone-192.png') }}">
+<script src="{{ url_for('static', filename='theme.js') }}"></script><link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"></head><body>
+<header>{% if sup %}<a class="sup" href="/super">Vous êtes super admin. Ouvrir la console</a>{% endif %}<div class="wrap">
+<div class="top"><span id="brand">Carnet de flotte</span><span class="row"><button id="b-set" hidden>Réglages</button><form method="post" action="/deconnexion"><input type="hidden" name="csrf" value="{{ csrf() }}"><button>Quitter</button></form></span></div>
+<div class="hero"><div><h1 id="ttl">Chargement de vos véhicules…</h1><p id="sub"></p><select id="h-c" aria-label="Client affiché" hidden></select></div><div id="hcar" aria-hidden="true"></div></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap" id="tabs"></div><div class="wrap" id="tabs2"></div></nav>
+<div id="demo" hidden><div class="wrap"><span id="demo-t"></span><button id="b-quit">Quitter l'exemple</button></div></div>
+<main class="wrap" id="view"></main>
+<div class="wrap pied" id="pied"></div>
+
+<dialog id="dlg" aria-labelledby="d-t"><h2 id="d-t"></h2><p id="d-i" class="mut" style="margin:6px 0 14px"></p><form id="frm" novalidate></form></dialog>
+<button id="b-scan" class="pri" hidden>Scanner</button>
+<dialog id="scan" aria-label="Scanner une étiquette"><video id="sc-v" playsinline muted></video><p id="sc-m" role="status"></p><button data-a="finscan">Fermer</button></dialog>
+<dialog id="conf" aria-labelledby="ok-t"><form method="dialog"><p id="ok-t"></p><div class="row"><button class="pri" value="oui">Confirmer</button><button value="">Annuler</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="t-m"></span><button id="t-u">Annuler</button></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

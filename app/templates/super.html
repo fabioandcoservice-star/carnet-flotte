@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Super admin · Carnet de flotte</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="{{ url_for('static', filename='icone-192.png') }}"><script src="{{ url_for('static', filename='theme.js') }}"></script><link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"></head><body>
+<header><div class="wrap sh"><div class="top"><span>Super admin</span><a href="/">Revenir à mon espace</a></div><h1>{{ l|length }} entreprise{{ 's' if l|length > 1 }}, {{ total.v }} véhicule{{ 's' if total.v > 1 }}</h1><p id="sub">{{ total.o }} espace{{ 's' if total.o > 1 }} ouvert{{ 's' if total.o > 1 }} · {{ total.c }} compte{{ 's' if total.c > 1 }} actif{{ 's' if total.c > 1 }}</p></div></header>
+<main class="wrap">
+{% if message %}<section class="ask" role="status"><p>{{ message }}</p>{% if lien %}<p class="lien">{{ lien }}</p><button type="button" data-copie="{{ lien }}">Copier le lien</button>{% endif %}</section>{% endif %}
+<section><h2>Entreprises</h2>
+{% for x in l %}<details class="ent"><summary><span><b>{{ x.nom }}</b>{% if x.moi %} <span class="mut">(la vôtre)</span>{% endif %}<br><span class="mut">{{ x.vehicules }}{% if x.offre.max_vehicules is not none %} / {{ x.offre.max_vehicules }}{% endif %} véhicule{{ 's' if x.vehicules > 1 }} · {{ x.comptes }} compte{{ 's' if x.comptes > 1 }}</span></span><span class="pill {{ '' if x.ouverte else 'late' }}">{{ 'Active' if x.ouverte else ('Suspendue' if not x.offre.actif else 'Expirée') }}</span></summary>
+<p class="mut">Créée le {{ x.cree.strftime('%d/%m/%Y') }}{% if x.vu %} · dernière activité le {{ x.vu.strftime('%d/%m/%Y') }}{% endif %} · {{ x.mo }} Mo de fichiers · ce mois-ci : {{ x.ia }} demande{{ 's' if x.ia > 1 }} IA, {{ x.wa }} WhatsApp</p>
+<form method="post" action="/super/entreprises/{{ x.id }}" class="gr"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<label>Statut<select id="st{{ x.id }}" name="actif"><option value="1">Active</option><option value=""{{ ' selected' if not x.offre.actif }}>Suspendue</option></select></label>
+<label>Accès jusqu'au<input id="jq{{ x.id }}" type="date" name="jusqua" value="{{ x.offre.jusqua or '' }}"></label>
+<label>Véhicules au maximum<input id="mx{{ x.id }}" type="number" min="0" name="max" placeholder="Illimité" value="{{ x.offre.max_vehicules if x.offre.max_vehicules is not none }}"></label>
+<label>Note interne<input id="nt{{ x.id }}" name="note" maxlength="300" value="{{ x.offre.note or '' }}"></label>
+<fieldset><legend>Modules inclus</legend>{% for k, n in modules.items() %}<label class="ck"><input type="checkbox" name="modules" value="{{ k }}"{{ ' checked' if k not in (x.offre.sans or []) }}>{{ n }}</label>{% endfor %}</fieldset>
+<button class="pri">Enregistrer l'offre</button></form>
+<form method="post" action="/super/entreprises/{{ x.id }}/lien"><input type="hidden" name="csrf" value="{{ csrf() }}"><button>Nouveau lien d'accès pour l'administrateur</button></form>
+{% if not x.moi and not x.ouverte %}<form method="post" action="/super/entreprises/{{ x.id }}/supprimer" data-sur="{{ x.nom }}" class="gr"><input type="hidden" name="csrf" value="{{ csrf() }}"><label>Pour supprimer définitivement ses données, recopiez « {{ x.nom }} »<input id="cf{{ x.id }}" name="confirme" autocomplete="off"></label><button class="bad">Supprimer définitivement</button></form>{% endif %}</details>{% endfor %}</section>
+<section><h2>Ajouter une entreprise</h2><form method="post" action="/super/entreprises" class="gr"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<label>Entreprise<input id="so" name="societe" required maxlength="120"></label><label>Nom de l'administrateur<input id="no" name="nom" required maxlength="120"></label><label>Son e-mail<input id="em" name="email" type="email" required maxlength="200"></label><label>Monnaie<select id="cu" name="cur"><option value="XOF">Franc CFA</option><option value="EUR">Euro</option></select></label><label class="ck"><input type="checkbox" id="si" name="simple" value="1" checked>Démarrer en mode simple</label><label class="ck"><input type="checkbox" id="de" name="demo" value="1">Remplir avec un parc fictif, pour une démonstration</label><button class="pri">Créer et obtenir le lien</button></form>
+{% if code %}<p class="mut" style="margin-top:14px">Code d'inscription, pour les entreprises qui créent elles-mêmes leur espace : <b>{{ code }}</b></p>{% endif %}</section>
+<p class="mut">Vous voyez les volumes, jamais les véhicules, les coûts ni les positions des entreprises. Chaque changement d'offre est inscrit dans leur journal.</p>
+</main><script src="{{ url_for('static', filename='vitrine.js') }}"></script></body></html>
